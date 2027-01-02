@@ -1,18 +1,27 @@
-# Tosunlab Tap
+# Hisar Homebrew tap
 
-## How do I install these formulae?
+Homebrew formulae for [Hisar](https://tryhisar.com), the end-to-end encrypted password, SSH-key and secrets manager.
 
-`brew install tosunlab/tap/<formula>`
+## Install the command-line tool
 
-Or `brew tap tosunlab/tap` and then `brew install <formula>`.
-
-Or, in a `brew bundle` `Brewfile`:
-
-```ruby
-tap "tosunlab/tap"
-brew "<formula>"
+```sh
+brew install tosunlab/hisar/hisar
 ```
 
-## Documentation
+This installs the standalone `hisar` and `hisar-ssh-sign` from the `cli-<version>` release on
+[GitHub Releases](https://github.com/tosunlab/hisar/releases) for macOS and Linux (arm64 and x86_64). Sign in with `hisar login`.
 
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+On a Mac with the Hisar app, you do not need this: the app bundles `hisar` (Settings → Developer tools →
+**Install command-line tool**) and `hisar` then works through the running app.
+
+In a `Brewfile`:
+
+```ruby
+tap "tosunlab/hisar"
+brew "hisar"
+```
+
+## Updates
+
+`.github/workflows/autobump.yml` checks the newest `cli-<version>` release every day and opens a pull request that bumps
+the formula's version and checksums.
