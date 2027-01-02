@@ -3,6 +3,7 @@ class Hisar < Formula
   homepage "https://tryhisar.com"
   version "0.1.1"
   license "GPL-3.0-only"
+  version_scheme 1
 
   livecheck do
     url :stable
