@@ -5,7 +5,7 @@ Homebrew formulae for [Hisar](https://tryhisar.com), the end-to-end encrypted pa
 ## Install the command-line tool
 
 ```sh
-brew install tosunlab/hisar/hisar
+brew install tosunlab/tap/hisar
 ```
 
 This installs the standalone `hisar` and `hisar-ssh-sign` from the `cli-<version>` release on
@@ -17,7 +17,7 @@ On a Mac with the Hisar app, you do not need this: the app bundles `hisar` (Sett
 In a `Brewfile`:
 
 ```ruby
-tap "tosunlab/hisar"
+tap "tosunlab/tap"
 brew "hisar"
 ```
 
