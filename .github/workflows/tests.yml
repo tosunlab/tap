@@ -58,3 +58,17 @@ jobs:
         with:
           name: bottles_${{ matrix.os }}
           path: '*.bottle.*'
+
+  result:
+    name: Tests result
+    if: always()
+    needs: test-bot
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require every test-bot job to succeed
+        env:
+          RESULT: ${{ needs.test-bot.result }}
+        run: |
+          echo "test-bot: $RESULT"
+          [[ "$RESULT" == success ]]
